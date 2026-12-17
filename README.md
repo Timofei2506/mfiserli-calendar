@@ -13,6 +13,10 @@
 - 📊 Аналитика продуктивности
 - 🌑 Тёмная огненная тема (дизайн-концепт MfiSerli)
 
+<a href="https://turbo0.com/item/mfiserli-calendar" target="_blank" rel="noopener noreferrer"><img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0" height="54"></a>
+
+![MfiSerli Calendar](promo-banner.png)
+
 ## Экосистема MfiSerli
 | Сервис | Ссылка |
 |---|---|
@@ -22,6 +26,3 @@
 | Календарь | [calendar.mfiserli.de5.net](https://calendar.mfiserli.de5.net/) |
 
 © MfiSerli
-
-
-<!-- deploy -->
