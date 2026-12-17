@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MfiSerli Calendar — Plan Your Time | Tasks, Events, Goals</title>
+<meta name="description" content="MfiSerli Calendar is a fast, minimal planning workspace: tasks with priorities, events with recurrence, reminders, goals with progress tracking, notes and contacts. Free, no clutter.">
+<meta name="keywords" content="MfiSerli Calendar, online calendar, task manager, planner, goals, reminders, notes, productivity">
+<link rel="canonical" href="https://calendar.mfiserli.de5.net/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MfiSerli Calendar — Plan Your Time">
+<meta property="og:description" content="Tasks with priorities, events with recurrence, reminders, goals, notes and contacts — one fast, minimal workspace.">
+<meta property="og:url" content="https://calendar.mfiserli.de5.net/en/">
+<meta property="og:image" content="https://raw.githubusercontent.com/Timofei2506/mfiserli-calendar/main/promo-banner.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ru" href="https://calendar.mfiserli.de5.net/">
+<link rel="alternate" hreflang="en" href="https://calendar.mfiserli.de5.net/en/">
+<style>
+:root{--bg:#0b0b0d;--bg2:#131316;--bg3:#1c1c21;--border:#26262c;--text:#f2f2f4;--text-2:#9a9aa5;--text-3:#6a6a74;--accent:#ff6b35;--accent-2:#ffb03a;--green:#3ddc84}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.logo img{height:32px;width:auto}
+.nav{display:flex;align-items:center;gap:22px;font-size:13.5px;color:var(--text-2)}
+.nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#160b05;font-weight:700;font-size:14px;padding:12px 24px;border-radius:12px;border:none;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:86px 0 66px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;top:-240px;left:50%;transform:translateX(-50%);width:860px;height:520px;background:radial-gradient(ellipse at center,rgba(255,107,53,.18),transparent 65%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.28);padding:6px 13px;border-radius:99px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.06;font-weight:800;letter-spacing:-.02em;margin:22px 0 18px;max-width:15ch}
+h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(15.5px,1.7vw,19px);color:var(--text-2);max-width:56ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:13px;margin-top:32px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px}
+.stat b{display:block;font-size:24px;font-weight:800}
+.stat span{font-size:12.5px;color:var(--text-3)}
+section{padding:64px 0;border-top:1px solid var(--border)}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.015em;margin-bottom:12px}
+.sub{color:var(--text-2);max-width:62ch;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:30px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;transition:border-color .18s ease,transform .18s ease}
+.card:hover{border-color:rgba(255,107,53,.45);transform:translateY(-3px)}
+.card .ic{width:38px;height:38px;border-radius:10px;background:rgba(255,107,53,.12);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:13px}
+.card h3{font-size:15.5px;font-weight:700;margin-bottom:7px}
+.card p{font-size:13.2px;color:var(--text-2);line-height:1.6}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:30px}
+.shot{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.shot .bar{display:flex;gap:5px;padding:10px 12px;border-bottom:1px solid var(--border);background:var(--bg3)}
+.shot .dot{width:8px;height:8px;border-radius:50%;background:#2c2c33}
+.shot svg{display:block;width:100%;height:auto}
+.shot .cap{padding:11px 14px;font-size:12px;color:var(--text-3);border-top:1px solid var(--border)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:30px;counter-reset:step}
+.step{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px;position:relative}
+.step:before{counter-increment:step;content:counter(step);position:absolute;top:18px;right:20px;font-size:30px;font-weight:800;color:rgba(255,107,53,.22)}
+.step h3{font-size:15px;font-weight:700;margin-bottom:7px}
+.step p{font-size:13px;color:var(--text-2)}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:30px}
+.price{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:26px}
+.price.pro{border-color:rgba(255,107,53,.5);background:linear-gradient(180deg,rgba(255,107,53,.08),transparent 55%),var(--bg2)}
+.price b{font-size:30px;font-weight:800}
+.price .p-sub{font-size:12px;color:var(--text-3);margin-bottom:14px}
+.price ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.price li{font-size:13px;color:var(--text-2);display:flex;gap:9px}
+.price li:before{content:"✓";color:var(--green);font-weight:700}
+.faq{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.qa{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.qa h3{font-size:14.5px;font-weight:700;margin-bottom:7px}
+.qa p{font-size:13.2px;color:var(--text-2)}
+.final{text-align:center;padding:76px 0}
+.final h2{max-width:20ch;margin:0 auto 14px}
+footer{border-top:1px solid var(--border);padding:34px 0;color:var(--text-3);font-size:12.5px}
+.f-row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.f-links{display:flex;flex-wrap:wrap;gap:16px}
+.f-links a:hover{color:var(--text)}
+.badges{display:flex;align-items:center;gap:16px}
+.badges img{height:28px;width:auto;opacity:.9}
+@media(max-width:640px){.nav{display:none}.hero{padding:56px 0 42px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="/calendar/"><img src="/calendar/logo.png" alt="MfiSerli">MfiSerli Calendar</a>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/Timofei2506/mfiserli-calendar" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+    <a class="btn" href="/calendar/">Open Calendar</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:none">
+    <div class="wrap">
+      <span class="eyebrow">🔥 Free · No clutter · Fast</span>
+      <h1>Plan your time in <span class="grad">one calm workspace</span></h1>
+      <p class="lead">MfiSerli Calendar brings tasks with priorities, events with recurrence, reminders, goals with live progress, notes and contacts together — so your week finally lives in one place. Ten focused sections, zero noise.</p>
+      <div class="cta-row">
+        <a class="btn" href="/calendar/">Open Calendar →</a>
+        <a class="btn ghost" href="https://github.com/Timofei2506/mfiserli-calendar" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>10</b><span>focused sections</span></div>
+        <div class="stat"><b>6</b><span>smart modules</span></div>
+        <div class="stat"><b>0₽</b><span>to get started</span></div>
+        <div class="stat"><b>1&nbsp;click</b><span>to plan a week</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything a planner should be</h2>
+      <p class="sub">Each module is small, fast and quietly powerful. No dashboards you'll never open.</p>
+      <div class="grid">
+        <div class="card"><div class="ic">📅</div><h3>Events &amp; Calendar</h3><p>Day, week and month views with recurring events, custom colors and quick editing in a floating window.</p></div>
+        <div class="card"><div class="ic">✅</div><h3>Tasks with Priorities</h3><p>Due dates, priority levels and statuses — from “someday” to “done” — in one clean list.</p></div>
+        <div class="card"><div class="ic">⏰</div><h3>Reminders</h3><p>One-time or repeating reminders with weekday rules. Nudges that actually show up.</p></div>
+        <div class="card"><div class="ic">🎯</div><h3>Goals with Progress</h3><p>Track goals as living progress bars. See momentum instead of guessing.</p></div>
+        <div class="card"><div class="ic">📝</div><h3>Notes</h3><p>Pin what matters. Notes stay next to your plans, not in another app.</p></div>
+        <div class="card"><div class="ic">👥</div><h3>Contacts &amp; Birthdays</h3><p>People with birthdays and context — so dates with humans never slip away.</p></div>
+        <div class="card"><div class="ic">🔁</div><h3>Smart Recurrence</h3><p>Repeat events and reminders until a date you choose. Instancing is handled for you.</p></div>
+        <div class="card"><div class="ic">🔎</div><h3>Range API</h3><p>Query any date range (up to 400 days) with a clean JSON API — handy for widgets and scripts.</p></div>
+        <div class="card"><div class="ic">🌙</div><h3>Dark, Fiery Design</h3><p>A calm dark theme with a warm accent. Built to be looked at every day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>Looks simple. Works deep.</h2>
+      <p class="sub">A quick tour of the interface — every window floats, nothing blocks your flow.</p>
+      <div class="shots">
+        <div class="shot">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="360" fill="#0b0b0d"/>
+            <rect x="0" y="0" width="150" height="360" fill="#131316"/>
+            <rect x="12" y="14" width="126" height="26" rx="8" fill="#1c1c21"/>
+            <rect x="12" y="60" width="126" height="20" rx="6" fill="#26262c"/>
+            <rect x="12" y="90" width="126" height="20" rx="6" fill="#26262c"/>
+            <rect x="12" y="120" width="126" height="20" rx="6" fill="#2a1c14"/>
+            <rect x="12" y="150" width="126" height="20" rx="6" fill="#26262c"/>
+            <rect x="12" y="180" width="126" height="20" rx="6" fill="#26262c"/>
+            <rect x="170" y="18" width="180" height="14" rx="7" fill="#2c2c33"/>
+            <rect x="170" y="52" width="452" height="120" rx="12" fill="#131316"/>
+            <rect x="186" y="70" width="120" height="10" rx="5" fill="#ff6b35"/>
+            <rect x="186" y="92" width="300" height="8" rx="4" fill="#2c2c33"/>
+            <rect x="186" y="110" width="260" height="8" rx="4" fill="#2c2c33"/>
+            <rect x="186" y="128" width="220" height="8" rx="4" fill="#2c2c33"/>
+            <rect x="170" y="188" width="218" height="150" rx="12" fill="#131316"/>
+            <rect x="404" y="188" width="218" height="150" rx="12" fill="#131316"/>
+            <rect x="186" y="206" width="90" height="10" rx="5" fill="#ffb03a"/>
+            <rect x="420" y="206" width="90" height="10" rx="5" fill="#3ddc84"/>
+            <rect x="186" y="230" width="186" height="8" rx="4" fill="#2c2c33"/>
+            <rect x="420" y="230" width="186" height="8" rx="4" fill="#2c2c33"/>
+            <rect x="186" y="252" width="160" height="8" rx="4" fill="#2c2c33"/>
+            <rect x="420" y="252" width="150" height="8" rx="4" fill="#2c2c33"/>
+          </svg>
+          <div class="cap">Dashboard — everything at a glance</div>
+        </div>
+        <div class="shot">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="360" fill="#0b0b0d"/>
+            <rect x="150" y="60" width="340" height="250" rx="16" fill="#131316" stroke="#26262c"/>
+            <rect x="170" y="84" width="130" height="12" rx="6" fill="#ff6b35"/>
+            <rect x="170" y="116" width="300" height="34" rx="9" fill="#1c1c21"/>
+            <rect x="170" y="162" width="145" height="34" rx="9" fill="#1c1c21"/>
+            <rect x="325" y="162" width="145" height="34" rx="9" fill="#1c1c21"/>
+            <rect x="170" y="212" width="90" height="28" rx="14" fill="#2a1c14"/>
+            <rect x="268" y="212" width="90" height="28" rx="14" fill="#2a1c14"/>
+            <rect x="366" y="212" width="90" height="28" rx="14" fill="#2a1c14"/>
+            <rect x="170" y="262" width="120" height="34" rx="10" fill="#ff6b35"/>
+            <rect x="505" y="60" width="115" height="120" rx="12" fill="#131316"/>
+            <rect x="505" y="196" width="115" height="114" rx="12" fill="#131316"/>
+            <rect x="519" y="78" width="70" height="9" rx="4" fill="#ffb03a"/>
+            <rect x="519" y="214" width="70" height="9" rx="4" fill="#3ddc84"/>
+          </svg>
+          <div class="cap">Floating event window — edit in place</div>
+        </div>
+        <div class="shot">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="360" fill="#0b0b0d"/>
+            <rect x="30" y="30" width="580" height="60" rx="12" fill="#131316"/>
+            <rect x="50" y="52" width="150" height="14" rx="7" fill="#ff6b35"/>
+            <rect x="480" y="48" width="110" height="24" rx="12" fill="#2a1c14"/>
+            <rect x="30" y="110" width="282" height="220" rx="12" fill="#131316"/>
+            <rect x="328" y="110" width="282" height="105" rx="12" fill="#131316"/>
+            <rect x="328" y="225" width="282" height="105" rx="12" fill="#131316"/>
+            <rect x="50" y="132" width="110" height="11" rx="5" fill="#ffb03a"/>
+            <rect x="50" y="158" width="242" height="8" rx="4" fill="#2c2c33"/>
+            <rect x="50" y="178" width="200" height="8" rx="4" fill="#2c2c33"/>
+            <rect x="50" y="210" width="86" height="24" rx="12" fill="#26262c"/>
+            <rect x="146" y="210" width="86" height="24" rx="12" fill="#26262c"/>
+            <rect x="348" y="132" width="110" height="11" rx="5" fill="#3ddc84"/>
+            <rect x="348" y="158" width="242" height="8" rx="4" fill="#2c2c33"/>
+            <rect x="348" y="247" width="110" height="11" rx="5" fill="#8a7dff"/>
+            <rect x="348" y="273" width="242" height="8" rx="4" fill="#2c2c33"/>
+          </svg>
+          <div class="cap">Goals, tasks &amp; notes — modular cards</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>Up and running in a minute</h2>
+      <div class="how">
+        <div class="step"><h3>Open the app</h3><p>Nothing to install. MfiSerli Calendar runs right in your browser.</p></div>
+        <div class="step"><h3>Add what matters</h3><p>Drop in tasks, events and goals. Floating windows keep editing fast.</p></div>
+        <div class="step"><h3>Plan your week</h3><p>Use the week view and reminders to shape the days ahead.</p></div>
+        <div class="step"><h3>Watch progress</h3><p>Goals fill up as you go. Your week becomes visible.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple, honest pricing</h2>
+      <p class="sub">Start free. Pro powers and sync are on the roadmap.</p>
+      <div class="pricing">
+        <div class="price">
+          <div class="p-sub">FREE</div>
+          <b>$0</b>
+          <ul>
+            <li>All 10 sections</li>
+            <li>Tasks, events, reminders</li>
+            <li>Goals, notes, contacts</li>
+            <li>Dark theme</li>
+          </ul>
+        </div>
+        <div class="price pro">
+          <div class="p-sub" style="color:var(--accent)">PRO — coming soon</div>
+          <b>TBA</b>
+          <ul>
+            <li>Everything in Free</li>
+            <li>Cloud sync &amp; backup</li>
+            <li>Calendar subscriptions</li>
+            <li>Priority support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <div class="qa"><h3>Is MfiSerli Calendar free?</h3><p>Yes — the complete planner is free to use. Paid sync powers are planned as an optional extra.</p></div>
+        <div class="qa"><h3>Do I need to install anything?</h3><p>No. It works in any modern browser on desktop and mobile.</p></div>
+        <div class="qa"><h3>Does it support recurring events?</h3><p>Yes — events and reminders can repeat on a schedule, with an optional end date.</p></div>
+        <div class="qa"><h3>Is there an API?</h3><p>Yes. A clean JSON API covers all modules, including date-range queries up to 400 days.</p></div>
+        <div class="qa"><h3>What languages are supported?</h3><p>The interface is available in Russian, with this English page and an English roadmap.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Your week deserves a better home</h2>
+      <p class="sub" style="margin:0 auto 26px">Ten sections. One calm workspace. Free to start today.</p>
+      <a class="btn" href="/calendar/">Open Calendar →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap f-row">
+    <div class="badges">
+      <a href="https://turbo0.com/item/mfiserli-calendar" target="_blank" rel="noopener noreferrer"><img src="https://img.turbo0.com/badge-listed-light.svg" alt="Listed on Turbo0"></a>
+      <a href="https://fazier.com" target="_blank" rel="noopener noreferrer"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=dark" alt="Fazier badge"></a>
+    </div>
+    <div class="f-links">
+      <a href="/calendar/">App</a>
+      <a href="../">Русская версия</a>
+      <a href="https://github.com/Timofei2506/mfiserli-calendar" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:support@mfimail.de5.net">support@mfimail.de5.net</a>
+    </div>
+    <div>© 2026 MfiSerli. MfiSerli Calendar.</div>
+  </div>
+</footer>
+</body>
+</html>
